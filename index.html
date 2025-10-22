@@ -39,14 +39,15 @@
             top: 0;
             left: 0;
             width: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
+            background-color: rgba(0, 0, 0, 0.95);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
+            z-index: 10000;
             transition: all 0.3s ease;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
         }
 
         header.scrolled {
@@ -490,6 +491,599 @@
             }
         }
 
+        /* Login Screen Styles */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), 
+                        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            text-align: center;
+            min-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .login-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-title i {
+            margin-right: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .user-type-selection {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 1.5rem;
+            background-color: #2a2a2a;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .user-type-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .user-type-btn i {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-type-btn span {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .user-type-btn p {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        /* Login Form Styles */
+        .login-form {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .login-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background-color: #2a2a2a;
+            color: var(--text-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: #888;
+        }
+
+        .login-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .login-actions button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6c200;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .selected-user-type {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .selected-user-type i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            z-index: 1001;
+            min-width: 300px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-panel h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .book-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .book-form input {
+            padding: 0.8rem;
+            border: 1px solid var(--primary-color);
+            background-color: #2a2a2a;
+            color: var(--text-color);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .book-form input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Books Grid */
+        .books-section {
+            padding: 6rem 2rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            padding: 6rem 2rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Service Cards */
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .service-card i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            color: var(--text-color);
+        }
+
+        .service-features li:before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Resource Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .resource-item {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .resource-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .resource-header i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        .resource-header h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .resource-stats {
+            background-color: #2a2a2a;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .resource-stats .stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-stats .stat:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin: 3rem 0;
+            align-items: center;
+        }
+
+        .about-text {
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .team-member {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            margin: 0 auto 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--secondary-color);
+        }
+
+        .team-name {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: #ccc;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .book-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .book-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-author {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-year {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .book-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .reserve-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .reserve-btn:hover {
+            background-color: #e6c200;
+        }
+
+        .reserve-btn:disabled {
+            background-color: #666;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .remove-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .remove-btn:hover {
+            background-color: #c82333;
+        }
+
+        .user-info {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text-color);
+            z-index: 9998;
+            max-width: 250px;
+        }
+
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #e6c200;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
         /* Responsive Styles */
         @media (max-width: 768px) {
             .hamburger {
@@ -532,33 +1126,465 @@
                 bottom: 20px;
                 right: 20px;
             }
+
+            .login-container {
+                min-width: 90%;
+                padding: 2rem;
+            }
+
+            .user-type-selection {
+                flex-direction: column;
+            }
+
+            .admin-panel {
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+
+            .user-info {
+                left: 10px;
+                right: 10px;
+                position: relative;
+                top: auto;
+                margin-bottom: 2rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .service-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Login Screen -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-container">
+            <h1 class="login-title">
+                <i class="fas fa-book-open"></i>
+                Biblioteca Virtual SENAI
+            </h1>
+            <p class="login-subtitle">Escolha seu tipo de acesso para continuar</p>
+            
+            <div class="user-type-selection">
+                <a href="#" class="user-type-btn" data-user-type="librarian">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Bibliotecário</span>
+                    <p>Gerenciar acervo e sistema</p>
+                </a>
+                <a href="#" class="user-type-btn" data-user-type="student">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Estudante</span>
+                    <p>Consultar e reservar livros</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
-    <header id="header">
+    <header id="header" class="hidden">
         <a href="#" class="logo"><i class="fas fa-book-open"></i> Biblioteca<span>Virtual</span></a>
         <div class="hamburger" id="hamburger">
             <i class="fas fa-bars"></i>
         </div>
         <nav>
             <ul id="nav-menu">
+                <li><a href="#catalog">Acervo</a></li>
                 <li><a href="#services">Serviços</a></li>
-                <li><a href="#catalog">Catálogo</a></li>
                 <li><a href="#resources">Recursos</a></li>
                 <li><a href="#about">Sobre</a></li>
-                <li><a href="#contact">Contato</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- Logout Button -->
+    <button id="logout-btn" class="logout-btn hidden">
+        <i class="fas fa-sign-out-alt"></i> Sair
+    </button>
+
+    <!-- User Info -->
+    <div id="user-info" class="user-info hidden">
+        <div id="user-type-display"></div>
+    </div>
+
+    <!-- Admin Panel (Only for Librarians) -->
+    <div id="admin-panel" class="admin-panel">
+        <h3><i class="fas fa-plus-circle"></i> Adicionar Livro</h3>
+        <form class="book-form" id="book-form">
+            <input type="text" id="book-title" placeholder="Título do livro" required>
+            <input type="text" id="book-author" placeholder="Autor" required>
+            <input type="number" id="book-year" placeholder="Ano de publicação" required>
+            <input type="number" id="book-copies" placeholder="Número de cópias" min="1" required>
+            <button type="submit" class="btn">Adicionar Livro</button>
+        </form>
+    </div>
+
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero hidden">
         <h1>Biblioteca Virtual SENAI</h1>
         <p>Conheça nossa bibliotecária virtual, sempre disponível para ajudar você a encontrar os melhores recursos para seus estudos e pesquisas.</p>
         <button class="btn" id="start-chat-btn">Falar com a Bibliotecária</button>
     </section>
+
+    <!-- Books Section -->
+    <div id="books-section" class="books-section hidden">
+        <h2 class="section-title">Acervo de Livros</h2>
+        <div id="books-grid" class="books-grid"></div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services-page" class="page-content hidden">
+        <div class="page-header">
+            <h1><i class="fas fa-cogs"></i> Nossos Serviços</h1>
+            <p>Descubra todos os serviços disponíveis em nossa biblioteca virtual para apoiar seus estudos e pesquisas</p>
+        </div>
+
+        <div class="service-cards">
+            <div class="service-card">
+                <i class="fas fa-book"></i>
+                <h3>Empréstimo de Livros</h3>
+                <p>Sistema completo de empréstimo com controle automatizado de prazos e renovações.</p>
+                <ul class="service-features">
+                    <li>Empréstimo por 14 dias (livros gerais)</li>
+                    <li>Empréstimo por 21 dias (livros técnicos)</li>
+                    <li>Até 3 renovações por livro</li>
+                    <li>Notificações automáticas de vencimento</li>
+                    <li>Histórico completo de empréstimos</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-search"></i>
+                <h3>Busca Avançada</h3>
+                <p>Ferramenta de pesquisa inteligente para encontrar rapidamente o material desejado.</p>
+                <ul class="service-features">
+                    <li>Busca por título, autor ou ISBN</li>
+                    <li>Filtros por categoria e ano</li>
+                    <li>Busca em texto completo (e-books)</li>
+                    <li>Sugestões de busca inteligentes</li>
+                    <li>Resultados ordenados por relevância</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Sistema de Reservas</h3>
+                <p>Reserve livros e salas de estudo de forma rápida e eficiente pelo sistema online.</p>
+                <ul class="service-features">
+                    <li>Reserva online 24/7</li>
+                    <li>Fila de espera automática</li>
+                    <li>Notificações por email/SMS</li>
+                    <li>Cancelamento simples</li>
+                    <li>Histórico de reservas</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-users"></i>
+                <h3>Salas de Estudo</h3>
+                <p>Espaços dedicados para estudo individual e em grupo com toda infraestrutura necessária.</p>
+                <ul class="service-features">
+                    <li>Salas individuais e para grupos</li>
+                    <li>Equipamentos audiovisuais</li>
+                    <li>Wi-Fi de alta velocidade</li>
+                    <li>Ar condicionado</li>
+                    <li>Reserva por até 4 horas</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Apoio Acadêmico</h3>
+                <p>Suporte especializado para pesquisas, trabalhos acadêmicos e projetos de conclusão.</p>
+                <ul class="service-features">
+                    <li>Orientação de pesquisa</li>
+                    <li>Normalização ABNT</li>
+                    <li>Treinamento em bases de dados</li>
+                    <li>Workshops de metodologia</li>
+                    <li>Suporte a TCC</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-robot"></i>
+                <h3>Assistente Virtual</h3>
+                <p>Bibliotecária virtual disponível 24/7 para tirar dúvidas e fornecer informações.</p>
+                <ul class="service-features">
+                    <li>Atendimento 24 horas</li>
+                    <li>Respostas em tempo real</li>
+                    <li>Múltiplos idiomas</li>
+                    <li>Histórico de conversas</li>
+                    <li>Integração com sistemas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Page -->
+    <div id="resources-page" class="page-content hidden">
+        <div class="page-header">
+            <h1><i class="fas fa-database"></i> Recursos Digitais</h1>
+            <p>Acesse nossa vasta coleção de recursos digitais para enriquecer seus estudos e pesquisas</p>
+        </div>
+
+        <div class="resource-grid">
+            <div class="resource-item">
+                <div class="resource-header">
+                    <i class="fas fa-book-open"></i>
+                    <h4>E-books Técnicos</h4>
+                </div>
+                <p>Biblioteca digital com milhares de livros técnicos e acadêmicos em formato digital.</p>
+                <div class="resource-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total de títulos:</span>
+                        <span class="stat-value">50.000+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Idiomas:</span>
+                        <span class="stat-value">15</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Formatos:</span>
+                        <span class="stat-value">PDF, EPUB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-item">
+                <div class="resource-header">
+                    <i class="fas fa-microscope"></i>
+                    <h4>Bases Científicas</h4>
+                </div>
+                <p>Acesso a principais bases de dados científicas e acadêmicas nacionais e internacionais.</p>
+                <div class="resource-stats">
+                    <div class="stat">
+                        <span class="stat-label">Bases disponíveis:</span>
+                        <span class="stat-value">25</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Artigos:</span>
+                        <span class="stat-value">10M+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Atualizações:</span>
+                        <span class="stat-value">Diárias</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-item">
+                <div class="resource-header">
+                    <i class="fas fa-newspaper"></i>
+                    <h4>Periódicos Online</h4>
+                </div>
+                <p>Revistas técnicas, científicas e especializadas com acesso completo ao conteúdo.</p>
+                <div class="resource-stats">
+                    <div class="stat">
+                        <span class="stat-label">Revistas:</span>
+                        <span class="stat-value">2.500+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Áreas:</span>
+                        <span class="stat-value">50+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Arquivo:</span>
+                        <span class="stat-value">1990-2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-item">
+                <div class="resource-header">
+                    <i class="fas fa-video"></i>
+                    <h4>Videoaulas</h4>
+                </div>
+                <p>Conteúdo audiovisual educacional com cursos completos e aulas especializadas.</p>
+                <div class="resource-stats">
+                    <div class="stat">
+                        <span class="stat-label">Horas de conteúdo:</span>
+                        <span class="stat-value">5.000+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Cursos:</span>
+                        <span class="stat-value">200+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Qualidade:</span>
+                        <span class="stat-value">HD/4K</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-item">
+                <div class="resource-header">
+                    <i class="fas fa-code"></i>
+                    <h4>Plataformas de Código</h4>
+                </div>
+                <p>Ambientes de desenvolvimento e repositórios de código para projetos práticos.</p>
+                <div class="resource-stats">
+                    <div class="stat">
+                        <span class="stat-label">Linguagens:</span>
+                        <span class="stat-value">25+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Projetos:</span>
+                        <span class="stat-value">1.000+</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Licenças:</span>
+                        <span class="stat-value">Acadêmicas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-item">
+                <div class="resource-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Simuladores</h4>
+                </div>
+                <p>Softwares de simulação para engenharia, design e análise de dados.</p>
+                <div class="resource-stats">
+                    <div class="stat">
+                        <span class="stat-label">Softwares:</span>
+                        <span class="stat-value">15</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Licenças:</span>
+                        <span class="stat-value">100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Suporte:</span>
+                        <span class="stat-value">24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-content hidden">
+        <div class="page-header">
+            <h1><i class="fas fa-info-circle"></i> Sobre a Biblioteca</h1>
+            <p>Conheça nossa história, missão e a equipe que trabalha para oferecer os melhores serviços</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Nossa Missão</h3>
+                <p>A Biblioteca Virtual SENAI tem como missão democratizar o acesso ao conhecimento técnico e científico, fornecendo recursos de qualidade para estudantes, professores e profissionais da área industrial.</p>
+                
+                <h3>Nossa Visão</h3>
+                <p>Ser referência nacional em bibliotecas digitais especializadas em educação profissional e tecnológica, contribuindo para o desenvolvimento industrial do país.</p>
+                
+                <h3>Nossos Valores</h3>
+                <p>Excelência na prestação de serviços, inovação tecnológica, sustentabilidade, acessibilidade universal e compromisso com a educação de qualidade.</p>
+            </div>
+            
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Biblioteca moderna">
+            </div>
+        </div>
+
+        <div class="page-header" style="margin-top: 4rem;">
+            <h2 style="color: var(--primary-color); font-size: 2.5rem;">Nossa Equipe</h2>
+            <p>Profissionais dedicados ao seu sucesso acadêmico</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="team-name">Agnaldo Scaion</div>
+                <div class="team-role">Coordenador de Projetos</div>
+                <div class="team-bio">Responsável pelo desenvolvimento e implementação de soluções inovadoras para a biblioteca digital.</div>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="team-name">Dr. Maria Silva</div>
+                <div class="team-role">Bibliotecária Chefe</div>
+                <div class="team-bio">Especialista em ciência da informação com 15 anos de experiência em bibliotecas digitais.</div>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="team-name">João Santos</div>
+                <div class="team-role">Desenvolvedor Senior</div>
+                <div class="team-bio">Responsável pelo desenvolvimento e manutenção da plataforma digital da biblioteca.</div>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="team-name">Ana Costa</div>
+                <div class="team-role">Suporte Técnico</div>
+                <div class="team-bio">Especialista em atendimento ao usuário e treinamento em recursos digitais.</div>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="team-name">Carlos Lima</div>
+                <div class="team-role">Analista de Sistemas</div>
+                <div class="team-bio">Responsável pela gestão de bases de dados e integração de sistemas.</div>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <div class="team-name">Fernanda Rocha</div>
+                <div class="team-role">Designer UX/UI</div>
+                <div class="team-bio">Criadora da experiência visual e interfaces intuitivas da plataforma.</div>
+            </div>
+        </div>
+
+        <div style="background-color: var(--card-bg); padding: 3rem; border-radius: 15px; margin: 3rem 0; border: 1px solid rgba(255, 215, 0, 0.2);">
+            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 2rem;">Estatísticas da Biblioteca</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+                <div>
+                    <div style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold;">50.000+</div>
+                    <div style="color: #ccc;">E-books disponíveis</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold;">2.500+</div>
+                    <div style="color: #ccc;">Usuários ativos</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold;">95%</div>
+                    <div style="color: #ccc;">Satisfação dos usuários</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold;">24/7</div>
+                    <div style="color: #ccc;">Disponibilidade</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Librarian Assistant -->
     <div class="assistant-container">
@@ -589,7 +1615,7 @@
     </div>
 
     <!-- Services Section -->
-    <section id="services">
+    <section id="services" class="hidden">
         <h2 class="section-title">Nossos Serviços</h2>
         <div class="services-grid">
             <div class="service-item">
@@ -624,7 +1650,7 @@
     </section>
 
     <!-- Catalog Section -->
-    <section id="catalog">
+    <section id="catalog" class="hidden">
         <h2 class="section-title">Catálogo em Destaque</h2>
         <div class="cards-container">
             <div class="card">
@@ -652,7 +1678,7 @@
     </section>
 
     <!-- Resources Section -->
-    <section id="resources">
+    <section id="resources" class="hidden">
         <h2 class="section-title">Recursos Digitais</h2>
         <div class="cards-container">
             <div class="card">
@@ -680,7 +1706,7 @@
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="hidden">
         <div class="footer-content">
             <div class="footer-logo">Biblioteca Virtual SENAI</div>
             <p class="footer-text">Projeto desenvolvido por Agnaldo Scaion e equipe – SENAI Ítalo Bologna 📚</p>
@@ -695,13 +1721,279 @@
     </footer>
 
     <script>
+        // Global variables
+        let currentUserType = null;
+        let books = [
+            {
+                id: 1,
+                title: "JavaScript: O Guia Definitivo",
+                author: "David Flanagan",
+                year: 2020,
+                copies: 3,
+                available: 3,
+                reservedBy: []
+            },
+            {
+                id: 2,
+                title: "Clean Code",
+                author: "Robert C. Martin",
+                year: 2008,
+                copies: 5,
+                available: 2,
+                reservedBy: ['João Silva', 'Maria Santos', 'Pedro Oliveira']
+            },
+            {
+                id: 3,
+                title: "Python para Análise de Dados",
+                author: "Wes McKinney",
+                year: 2017,
+                copies: 4,
+                available: 4,
+                reservedBy: []
+            },
+            {
+                id: 4,
+                title: "Fundamentos de Engenharia de Software",
+                author: "Ian Sommerville",
+                year: 2019,
+                copies: 6,
+                available: 1,
+                reservedBy: ['Ana Costa', 'Carlos Lima', 'Fernanda Rocha', 'Lucas Pereira', 'Juliana Martins']
+            }
+        ];
+
+        // DOM elements
+        const loginOverlay = document.getElementById('login-overlay');
+        const userTypeButtons = document.querySelectorAll('.user-type-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userInfo = document.getElementById('user-info');
+        const userTypeDisplay = document.getElementById('user-type-display');
+        const adminPanel = document.getElementById('admin-panel');
+        const bookForm = document.getElementById('book-form');
+        const booksSection = document.getElementById('books-section');
+        const booksGrid = document.getElementById('books-grid');
+        
+        // Elements to hide/show based on user type
+        const header = document.getElementById('header');
+        const hero = document.querySelector('.hero');
+        const services = document.getElementById('services');
+        const catalog = document.getElementById('catalog');
+        const resources = document.getElementById('resources');
+        const footer = document.querySelector('footer');
+        const assistantContainer = document.querySelector('.assistant-container');
+        
+        // New page elements
+        const servicesPage = document.getElementById('services-page');
+        const resourcesPage = document.getElementById('resources-page');
+        const aboutPage = document.getElementById('about-page');
+
+        // Login functionality
+        userTypeButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const userType = this.getAttribute('data-user-type');
+                login(userType);
+            });
+        });
+
+        function login(userType) {
+            currentUserType = userType;
+            loginOverlay.classList.add('hidden');
+            
+            // Show common elements
+            header.classList.remove('hidden');
+            logoutBtn.classList.remove('hidden');
+            userInfo.classList.remove('hidden');
+            
+            // Show books section by default
+            showPage('books');
+
+            // Update user info display
+            if (userType === 'librarian') {
+                userTypeDisplay.innerHTML = `
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <i class="fas fa-user-tie" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                        <strong>Bibliotecário</strong>
+                    </div>
+                    <p style="font-size: 0.9rem;">Você pode gerenciar o acervo de livros</p>
+                    <button id="toggle-admin-panel" class="btn" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-plus"></i> Adicionar Livro
+                    </button>
+                `;
+                
+                // Add event listener for admin panel toggle
+                setTimeout(() => {
+                    const toggleBtn = document.getElementById('toggle-admin-panel');
+                    if (toggleBtn) {
+                        toggleBtn.addEventListener('click', function() {
+                            adminPanel.classList.toggle('active');
+                        });
+                    }
+                }, 100);
+                
+            } else {
+                userTypeDisplay.innerHTML = `
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <i class="fas fa-user-graduate" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                        <strong>Estudante</strong>
+                    </div>
+                    <p style="font-size: 0.9rem;">Você pode consultar e reservar livros</p>
+                `;
+            }
+
+            renderBooks();
+        }
+
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            booksSection.classList.add('hidden');
+            servicesPage.classList.add('hidden');
+            resourcesPage.classList.add('hidden');
+            aboutPage.classList.add('hidden');
+            hero.classList.add('hidden');
+            services.classList.add('hidden');
+            catalog.classList.add('hidden');
+            resources.classList.add('hidden');
+            footer.classList.add('hidden');
+            
+            // Show selected page
+            switch(pageName) {
+                case 'books':
+                case 'catalog':
+                    booksSection.classList.remove('hidden');
+                    break;
+                case 'services':
+                    servicesPage.classList.remove('hidden');
+                    break;
+                case 'resources':
+                    resourcesPage.classList.remove('hidden');
+                    break;
+                case 'about':
+                    aboutPage.classList.remove('hidden');
+                    break;
+            }
+        }
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            currentUserType = null;
+            loginOverlay.classList.remove('hidden');
+            
+            // Hide all elements
+            header.classList.add('hidden');
+            logoutBtn.classList.add('hidden');
+            userInfo.classList.add('hidden');
+            booksSection.classList.add('hidden');
+            servicesPage.classList.add('hidden');
+            resourcesPage.classList.add('hidden');
+            aboutPage.classList.add('hidden');
+            adminPanel.classList.remove('active');
+            hero.classList.add('hidden');
+            services.classList.add('hidden');
+            catalog.classList.add('hidden');
+            resources.classList.add('hidden');
+            footer.classList.add('hidden');
+        });
+
+        // Book management
+        function renderBooks() {
+            booksGrid.innerHTML = '';
+            
+            books.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                
+                bookCard.innerHTML = `
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">Autor: ${book.author}</div>
+                    <div class="book-year">Ano: ${book.year}</div>
+                    <div style="color: #ccc; font-size: 0.9rem; margin-bottom: 1rem;">
+                        Cópias disponíveis: ${book.available}/${book.copies}
+                    </div>
+                    <div class="book-actions">
+                        ${currentUserType === 'student' ? `
+                            <button class="book-btn reserve-btn" 
+                                    onclick="reserveBook(${book.id})" 
+                                    ${book.available === 0 ? 'disabled' : ''}>
+                                ${book.available === 0 ? 'Indisponível' : 'Reservar'}
+                            </button>
+                        ` : ''}
+                        ${currentUserType === 'librarian' ? `
+                            <button class="book-btn remove-btn" onclick="removeBook(${book.id})">
+                                <i class="fas fa-trash"></i> Remover
+                            </button>
+                        ` : ''}
+                    </div>
+                    ${book.reservedBy.length > 0 && currentUserType === 'librarian' ? `
+                        <div style="margin-top: 1rem; padding: 1rem; background-color: #2a2a2a; border-radius: 5px;">
+                            <strong style="color: var(--primary-color);">Reservado por:</strong>
+                            <div style="font-size: 0.9rem; color: #ccc; margin-top: 0.5rem;">
+                                ${book.reservedBy.join(', ')}
+                            </div>
+                        </div>
+                    ` : ''}
+                `;
+                
+                booksGrid.appendChild(bookCard);
+            });
+        }
+
+        function reserveBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book && book.available > 0) {
+                const studentName = prompt('Digite seu nome completo para confirmar a reserva:');
+                if (studentName && studentName.trim()) {
+                    book.available--;
+                    book.reservedBy.push(studentName.trim());
+                    alert(`Livro "${book.title}" reservado com sucesso para ${studentName}!`);
+                    renderBooks();
+                }
+            }
+        }
+
+        function removeBook(bookId) {
+            if (confirm('Tem certeza que deseja remover este livro do acervo?')) {
+                books = books.filter(book => book.id !== bookId);
+                renderBooks();
+            }
+        }
+
+        // Add new book (librarian only)
+        bookForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('book-title').value.trim();
+            const author = document.getElementById('book-author').value.trim();
+            const year = parseInt(document.getElementById('book-year').value);
+            const copies = parseInt(document.getElementById('book-copies').value);
+            
+            if (title && author && year && copies) {
+                const newBook = {
+                    id: Date.now(),
+                    title: title,
+                    author: author,
+                    year: year,
+                    copies: copies,
+                    available: copies,
+                    reservedBy: []
+                };
+                
+                books.push(newBook);
+                renderBooks();
+                bookForm.reset();
+                adminPanel.classList.remove('active');
+                alert('Livro adicionado com sucesso!');
+            }
+        });
+
         // Header scroll effect
         window.addEventListener('scroll', function() {
-            const header = document.getElementById('header');
+            const headerEl = document.getElementById('header');
             if (window.scrollY > 50) {
-                header.classList.add('scrolled');
+                headerEl.classList.add('scrolled');
             } else {
-                header.classList.remove('scrolled');
+                headerEl.classList.remove('scrolled');
             }
         });
 
@@ -713,30 +2005,27 @@
             navMenu.classList.toggle('active');
         });
 
-        // Close mobile menu when clicking on a link
+        // Navigation functionality
         const navLinks = document.querySelectorAll('nav ul li a');
         navLinks.forEach(link => {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
                 navMenu.classList.remove('active');
-            });
-        });
-
-        // Card animation on scroll
-        const cards = document.querySelectorAll('.card');
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+                
+                const href = this.getAttribute('href');
+                if (href === '#services') {
+                    showPage('services');
+                } else if (href === '#catalog') {
+                    showPage('catalog');
+                } else if (href === '#resources') {
+                    showPage('resources');
+                } else if (href === '#about') {
+                    showPage('about');
                 }
             });
-        }, { threshold: 0.1 });
-
-        cards.forEach(card => {
-            observer.observe(card);
         });
 
-        // Chat functionality
+        // Chat functionality (if needed)
         const assistantToggle = document.getElementById('assistant-toggle');
         const chatContainer = document.getElementById('chat-container');
         const closeChat = document.getElementById('close-chat');
@@ -749,87 +2038,98 @@
         // Bot responses
         const botResponses = {
             "saudacao": "Olá! Eu sou a bibliotecária virtual do SENAI. Como posso ajudá-lo hoje?",
-            "renovar": "Para renovar um livro, acesse sua conta no sistema da biblioteca, vá para 'Meus Empréstimos' e clique em 'Renovar' ao lado do livro desejado. Você pode renovar até 2 vezes, desde que não haja reservas.",
-            "buscar": "Para buscar um livro, você pode usar nossa ferramenta de busca no site da biblioteca. Digite o título, autor ou palavras-chave. Use filtros para refinar sua busca por ano, assunto ou tipo de material.",
-            "prazos": "O prazo padrão para empréstimo é de 14 dias. Livros técnicos podem ser emprestados por 21 dias. Revistas e materiais de referência têm prazo de 7 dias. Atrasos geram multa de R$ 2,00 por dia.",
-            "reservar": "Para reservar uma sala de estudo, acesse o sistema de reservas no site da biblioteca. Escolha a sala, data e horário desejados. As salas podem ser reservadas por até 3 horas por grupo.",
-            "horario": "A biblioteca funciona de segunda a sexta, das 8h às 22h, e aos sábados das 9h às 13h. Durante as férias escolares, o horário pode ser reduzido.",
-            "digital": "Para acessar nossos recursos digitais, faça login no portal da biblioteca com suas credenciais do SENAI. Lá você encontrará e-books, bases de dados e periódicos online.",
-            "default": "Desculpe, não entendi sua pergunta. Posso ajudá-lo com: renovação de livros, busca no acervo, prazos de devolução, reserva de salas, horários de funcionamento ou acesso a recursos digitais."
+            "renovar": "Para renovar um livro, entre em contato com a bibliotecária ou acesse o sistema online com suas credenciais.",
+            "buscar": "Use o sistema de busca acima para encontrar livros por título, autor ou ano de publicação.",
+            "prazos": "O prazo padrão para empréstimo é de 14 dias. Livros técnicos podem ser emprestados por 21 dias.",
+            "reservar": "Para reservar um livro, clique no botão 'Reservar' ao lado do livro desejado.",
+            "default": "Desculpe, não entendi sua pergunta. Posso ajudá-lo com informações sobre reservas, buscas e prazos de devolução."
         };
 
-        // Toggle chat
-        assistantToggle.addEventListener('click', function() {
-            chatContainer.classList.toggle('active');
-        });
-
-        closeChat.addEventListener('click', function() {
-            chatContainer.classList.remove('active');
-        });
-
-        startChatBtn.addEventListener('click', function() {
-            chatContainer.classList.add('active');
-        });
-
-        // Send message
-        function sendMessage() {
-            const message = userInput.value.trim();
-            if (message === '') return;
-
-            // Add user message
-            addMessage(message, 'user');
-            userInput.value = '';
-
-            // Bot response
-            setTimeout(() => {
-                let response = botResponses.default;
-                
-                if (message.toLowerCase().includes('renovar') || message.toLowerCase().includes('renovação')) {
-                    response = botResponses.renovar;
-                } else if (message.toLowerCase().includes('buscar') || message.toLowerCase().includes('encontrar') || message.toLowerCase().includes('procurar')) {
-                    response = botResponses.buscar;
-                } else if (message.toLowerCase().includes('prazo') || message.toLowerCase().includes('devolução') || message.toLowerCase().includes('multa')) {
-                    response = botResponses.prazos;
-                } else if (message.toLowerCase().includes('reservar') || message.toLowerCase().includes('sala')) {
-                    response = botResponses.reservar;
-                } else if (message.toLowerCase().includes('horário') || message.toLowerCase().includes('funciona') || message.toLowerCase().includes('aberto')) {
-                    response = botResponses.horario;
-                } else if (message.toLowerCase().includes('digital') || message.toLowerCase().includes('online') || message.toLowerCase().includes('internet')) {
-                    response = botResponses.digital;
-                } else if (message.toLowerCase().includes('oi') || message.toLowerCase().includes('olá') || message.toLowerCase().includes('ola')) {
-                    response = botResponses.saudacao;
-                }
-                
-                addMessage(response, 'bot');
-            }, 1000);
-        }
-
-        // Add message to chat
-        function addMessage(text, sender) {
-            const messageDiv = document.createElement('div');
-            messageDiv.classList.add('message');
-            messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
-            messageDiv.textContent = text;
-            chatMessages.appendChild(messageDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        // Send message on button click
-        sendBtn.addEventListener('click', sendMessage);
-
-        // Send message on Enter key
-        userInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
-        });
-
-        // Quick actions
-        quickActions.forEach(action => {
-            action.addEventListener('click', function() {
-                userInput.value = this.getAttribute('data-msg');
-                sendMessage();
+        if (assistantToggle) {
+            // Toggle chat
+            assistantToggle.addEventListener('click', function() {
+                chatContainer.classList.toggle('active');
             });
+
+            closeChat.addEventListener('click', function() {
+                chatContainer.classList.remove('active');
+            });
+
+            if (startChatBtn) {
+                startChatBtn.addEventListener('click', function() {
+                    chatContainer.classList.add('active');
+                });
+            }
+
+            // Send message
+            function sendMessage() {
+                const message = userInput.value.trim();
+                if (message === '') return;
+
+                // Add user message
+                addMessage(message, 'user');
+                userInput.value = '';
+
+                // Bot response
+                setTimeout(() => {
+                    let response = botResponses.default;
+                    
+                    if (message.toLowerCase().includes('renovar') || message.toLowerCase().includes('renovação')) {
+                        response = botResponses.renovar;
+                    } else if (message.toLowerCase().includes('buscar') || message.toLowerCase().includes('encontrar') || message.toLowerCase().includes('procurar')) {
+                        response = botResponses.buscar;
+                    } else if (message.toLowerCase().includes('prazo') || message.toLowerCase().includes('devolução') || message.toLowerCase().includes('multa')) {
+                        response = botResponses.prazos;
+                    } else if (message.toLowerCase().includes('reservar') || message.toLowerCase().includes('reserva')) {
+                        response = botResponses.reservar;
+                    } else if (message.toLowerCase().includes('oi') || message.toLowerCase().includes('olá') || message.toLowerCase().includes('ola')) {
+                        response = botResponses.saudacao;
+                    }
+                    
+                    addMessage(response, 'bot');
+                }, 1000);
+            }
+
+            // Add message to chat
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+                messageDiv.textContent = text;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Send message on button click
+            if (sendBtn) {
+                sendBtn.addEventListener('click', sendMessage);
+            }
+
+            // Send message on Enter key
+            if (userInput) {
+                userInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+
+            // Quick actions
+            quickActions.forEach(action => {
+                action.addEventListener('click', function() {
+                    if (userInput) {
+                        userInput.value = this.getAttribute('data-msg');
+                        sendMessage();
+                    }
+                });
+            });
+        }
+
+        // Close admin panel when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!adminPanel.contains(e.target) && !e.target.closest('#toggle-admin-panel')) {
+                adminPanel.classList.remove('active');
+            }
         });
     </script>
 </body>
