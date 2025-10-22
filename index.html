@@ -1136,6 +1136,14 @@
                 flex-direction: column;
             }
 
+            .login-actions {
+                flex-direction: column;
+            }
+
+            .login-actions button {
+                margin-bottom: 0.5rem;
+            }
+
             .admin-panel {
                 right: 10px;
                 left: 10px;
@@ -1180,9 +1188,10 @@
                 <i class="fas fa-book-open"></i>
                 Biblioteca Virtual SENAI
             </h1>
-            <p class="login-subtitle">Escolha seu tipo de acesso para continuar</p>
+            <p class="login-subtitle" id="login-subtitle">Escolha seu tipo de acesso para continuar</p>
             
-            <div class="user-type-selection">
+            <!-- User Type Selection -->
+            <div class="user-type-selection" id="user-type-selection">
                 <a href="#" class="user-type-btn" data-user-type="librarian">
                     <i class="fas fa-user-tie"></i>
                     <span>Bibliotecário</span>
@@ -1193,6 +1202,34 @@
                     <span>Estudante</span>
                     <p>Consultar e reservar livros</p>
                 </a>
+            </div>
+
+            <!-- Login Form -->
+            <div class="login-form" id="login-form">
+                <div class="selected-user-type" id="selected-user-type">
+                    <!-- Dynamically filled -->
+                </div>
+                
+                <form id="credential-form">
+                    <div class="form-group">
+                        <label for="username">Nome de usuário:</label>
+                        <input type="text" id="username" name="username" placeholder="Digite seu nome completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Senha:</label>
+                        <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <div class="login-actions">
+                        <button type="button" class="btn-secondary" id="back-to-selection">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Entrar
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -1495,10 +1532,9 @@
                 
                 <h3>Nossos Valores</h3>
                 <p>Excelência na prestação de serviços, inovação tecnológica, sustentabilidade, acessibilidade universal e compromisso com a educação de qualidade.</p>
-            </div>
-            
-            <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Biblioteca moderna">
+                
+                <h3>Sobre a Plataforma</h3>
+                <p>Nossa biblioteca virtual oferece acesso 24 horas por dia a milhares de recursos digitais, incluindo e-books, bases de dados científicas, periódicos especializados e ferramentas de apoio acadêmico. A plataforma foi desenvolvida especificamente para atender às necessidades da comunidade SENAI.</p>
             </div>
         </div>
 
@@ -1723,6 +1759,8 @@
     <script>
         // Global variables
         let currentUserType = null;
+        let selectedUserType = null;
+        let currentUser = null;
         let books = [
             {
                 id: 1,
@@ -1773,6 +1811,16 @@
         const booksSection = document.getElementById('books-section');
         const booksGrid = document.getElementById('books-grid');
         
+        // Login form elements
+        const userTypeSelection = document.getElementById('user-type-selection');
+        const loginForm = document.getElementById('login-form');
+        const loginSubtitle = document.getElementById('login-subtitle');
+        const selectedUserTypeDiv = document.getElementById('selected-user-type');
+        const credentialForm = document.getElementById('credential-form');
+        const backToSelectionBtn = document.getElementById('back-to-selection');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        
         // Elements to hide/show based on user type
         const header = document.getElementById('header');
         const hero = document.querySelector('.hero');
@@ -1792,8 +1840,67 @@
             button.addEventListener('click', function(e) {
                 e.preventDefault();
                 const userType = this.getAttribute('data-user-type');
-                login(userType);
+                showLoginForm(userType);
             });
+        });
+
+        // Show login form after user type selection
+        function showLoginForm(userType) {
+            selectedUserType = userType;
+            
+            // Hide user type selection and show login form
+            userTypeSelection.style.display = 'none';
+            loginForm.classList.add('active');
+            loginSubtitle.textContent = 'Digite suas credenciais para acessar o sistema';
+            
+            // Update selected user type display
+            if (userType === 'librarian') {
+                selectedUserTypeDiv.innerHTML = `
+                    <i class="fas fa-user-tie"></i>
+                    Acesso como Bibliotecário
+                `;
+            } else {
+                selectedUserTypeDiv.innerHTML = `
+                    <i class="fas fa-user-graduate"></i>
+                    Acesso como Estudante
+                `;
+            }
+            
+            // Clear form fields
+            usernameInput.value = '';
+            passwordInput.value = '';
+            usernameInput.focus();
+        }
+
+        // Back to user type selection
+        backToSelectionBtn.addEventListener('click', function() {
+            loginForm.classList.remove('active');
+            userTypeSelection.style.display = 'flex';
+            loginSubtitle.textContent = 'Escolha seu tipo de acesso para continuar';
+            selectedUserType = null;
+        });
+
+        // Handle login form submission
+        credentialForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (username && password) {
+                // Simple validation - just check if fields are filled
+                if (username.length >= 3 && password.length >= 3) {
+                    currentUser = {
+                        name: username,
+                        type: selectedUserType
+                    };
+                    login(selectedUserType);
+                } else {
+                    alert('Nome deve ter pelo menos 3 caracteres e senha pelo menos 3 caracteres.');
+                }
+            } else {
+                alert('Por favor, preencha todos os campos.');
+            }
         });
 
         function login(userType) {
@@ -1811,11 +1918,14 @@
             // Update user info display
             if (userType === 'librarian') {
                 userTypeDisplay.innerHTML = `
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
                         <i class="fas fa-user-tie" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
                         <strong>Bibliotecário</strong>
                     </div>
-                    <p style="font-size: 0.9rem;">Você pode gerenciar o acervo de livros</p>
+                    <div style="color: #ccc; font-size: 0.9rem; margin-bottom: 1rem;">
+                        Bem-vindo, ${currentUser ? currentUser.name : 'Usuário'}
+                    </div>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Você pode gerenciar o acervo de livros</p>
                     <button id="toggle-admin-panel" class="btn" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
                         <i class="fas fa-plus"></i> Adicionar Livro
                     </button>
@@ -1833,15 +1943,23 @@
                 
             } else {
                 userTypeDisplay.innerHTML = `
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
                         <i class="fas fa-user-graduate" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
                         <strong>Estudante</strong>
+                    </div>
+                    <div style="color: #ccc; font-size: 0.9rem; margin-bottom: 1rem;">
+                        Bem-vindo, ${currentUser ? currentUser.name : 'Usuário'}
                     </div>
                     <p style="font-size: 0.9rem;">Você pode consultar e reservar livros</p>
                 `;
             }
 
             renderBooks();
+            
+            // Show success message
+            setTimeout(() => {
+                alert(`Bem-vindo(a), ${currentUser.name}! Login realizado com sucesso.`);
+            }, 500);
         }
 
         // Page navigation
@@ -1877,10 +1995,24 @@
 
         // Logout functionality
         logoutBtn.addEventListener('click', function() {
+            // Reset all variables
             currentUserType = null;
+            selectedUserType = null;
+            currentUser = null;
+            
+            // Show login overlay
             loginOverlay.classList.remove('hidden');
             
-            // Hide all elements
+            // Reset login form to initial state
+            loginForm.classList.remove('active');
+            userTypeSelection.style.display = 'flex';
+            loginSubtitle.textContent = 'Escolha seu tipo de acesso para continuar';
+            
+            // Clear form fields
+            usernameInput.value = '';
+            passwordInput.value = '';
+            
+            // Hide all main content elements
             header.classList.add('hidden');
             logoutBtn.classList.add('hidden');
             userInfo.classList.add('hidden');
@@ -1942,11 +2074,11 @@
         function reserveBook(bookId) {
             const book = books.find(b => b.id === bookId);
             if (book && book.available > 0) {
-                const studentName = prompt('Digite seu nome completo para confirmar a reserva:');
-                if (studentName && studentName.trim()) {
+                const userName = currentUser ? currentUser.name : 'Usuário';
+                if (confirm(`Confirmar reserva do livro "${book.title}" para ${userName}?`)) {
                     book.available--;
-                    book.reservedBy.push(studentName.trim());
-                    alert(`Livro "${book.title}" reservado com sucesso para ${studentName}!`);
+                    book.reservedBy.push(userName);
+                    alert(`Livro "${book.title}" reservado com sucesso para ${userName}!`);
                     renderBooks();
                 }
             }
