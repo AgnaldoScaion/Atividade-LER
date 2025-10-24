@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Virtual SENAI - Assistente Virtual</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><rect x='5' y='7' width='22' height='18' rx='2' fill='%23FFD700'/><rect x='7' y='9' width='18' height='14' rx='1' fill='%23000'/><rect x='9' y='11' width='14' height='1.5' rx='0.75' fill='%23FFD700'/><rect x='9' y='14' width='14' height='1.5' rx='0.75' fill='%23FFD700'/><rect x='9' y='17' width='10' height='1.5' rx='0.75' fill='%23FFD700'/><rect x='9' y='20' width='8' height='1.5' rx='0.75' fill='%23FFD700'/><rect x='5' y='7' width='3' height='18' rx='1' fill='%23E6C200'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -123,8 +129,8 @@
             align-items: center;
             text-align: center;
             padding: 0 2rem;
-            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
-                        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
             background-size: cover;
             background-position: center;
             position: relative;
@@ -472,9 +478,11 @@
             0% {
                 box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
             }
+
             70% {
                 box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
             }
+
             100% {
                 box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
             }
@@ -485,6 +493,7 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -498,8 +507,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), 
-                        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -971,6 +980,123 @@
             line-height: 1.6;
         }
 
+        /* Reserved Books Section */
+        .section-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .reserved-book-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .reserved-book-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 215, 0, 0.1);
+        }
+
+        .reservation-info {
+            background-color: #2a2a2a;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .reservation-date {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .return-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .return-btn:hover {
+            background-color: #218838;
+        }
+
+        .no-reservations {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 3rem;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .reservation-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
         .books-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1177,9 +1303,25 @@
             .about-grid {
                 grid-template-columns: 1fr;
             }
+
+            .section-tabs {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.8rem 1rem;
+                font-size: 1rem;
+            }
+
+            .reservation-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Login Screen -->
     <div id="login-overlay" class="login-overlay">
@@ -1189,7 +1331,7 @@
                 Biblioteca Virtual SENAI
             </h1>
             <p class="login-subtitle" id="login-subtitle">Escolha seu tipo de acesso para continuar</p>
-            
+
             <!-- User Type Selection -->
             <div class="user-type-selection" id="user-type-selection">
                 <a href="#" class="user-type-btn" data-user-type="librarian">
@@ -1209,13 +1351,14 @@
                 <div class="selected-user-type" id="selected-user-type">
                     <!-- Dynamically filled -->
                 </div>
-                
+
                 <form id="credential-form">
                     <div class="form-group">
                         <label for="username">Nome de usuário:</label>
-                        <input type="text" id="username" name="username" placeholder="Digite seu nome completo" required>
+                        <input type="text" id="username" name="username" placeholder="Digite seu nome completo"
+                            required>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="password">Senha:</label>
                         <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
@@ -1275,21 +1418,43 @@
     <!-- Hero Section -->
     <section class="hero hidden">
         <h1>Biblioteca Virtual SENAI</h1>
-        <p>Conheça nossa bibliotecária virtual, sempre disponível para ajudar você a encontrar os melhores recursos para seus estudos e pesquisas.</p>
+        <p>Conheça nossa bibliotecária virtual, sempre disponível para ajudar você a encontrar os melhores recursos para
+            seus estudos e pesquisas.</p>
         <button class="btn" id="start-chat-btn">Falar com a Bibliotecária</button>
     </section>
 
     <!-- Books Section -->
     <div id="books-section" class="books-section hidden">
-        <h2 class="section-title">Acervo de Livros</h2>
-        <div id="books-grid" class="books-grid"></div>
+        <h2 class="section-title">Sistema de Biblioteca</h2>
+
+        <!-- Tabs -->
+        <div class="section-tabs">
+            <button class="tab-btn active" id="all-books-tab">
+                <i class="fas fa-book"></i> Todos os Livros
+            </button>
+            <button class="tab-btn" id="reserved-books-tab">
+                <i class="fas fa-bookmark"></i> Minhas Reservas
+            </button>
+        </div>
+
+        <!-- All Books Tab Content -->
+        <div id="all-books-content" class="tab-content active">
+            <div id="books-grid" class="books-grid"></div>
+        </div>
+
+        <!-- Reserved Books Tab Content -->
+        <div id="reserved-books-content" class="tab-content">
+            <div class="reservation-stats" id="reservation-stats"></div>
+            <div id="reserved-books-list"></div>
+        </div>
     </div>
 
     <!-- Services Page -->
     <div id="services-page" class="page-content hidden">
         <div class="page-header">
             <h1><i class="fas fa-cogs"></i> Nossos Serviços</h1>
-            <p>Descubra todos os serviços disponíveis em nossa biblioteca virtual para apoiar seus estudos e pesquisas</p>
+            <p>Descubra todos os serviços disponíveis em nossa biblioteca virtual para apoiar seus estudos e pesquisas
+            </p>
         </div>
 
         <div class="service-cards">
@@ -1525,16 +1690,22 @@
         <div class="about-grid">
             <div class="about-text">
                 <h3>Nossa Missão</h3>
-                <p>A Biblioteca Virtual SENAI tem como missão democratizar o acesso ao conhecimento técnico e científico, fornecendo recursos de qualidade para estudantes, professores e profissionais da área industrial.</p>
-                
+                <p>A Biblioteca Virtual SENAI tem como missão democratizar o acesso ao conhecimento técnico e
+                    científico, fornecendo recursos de qualidade para estudantes, professores e profissionais da área
+                    industrial.</p>
+
                 <h3>Nossa Visão</h3>
-                <p>Ser referência nacional em bibliotecas digitais especializadas em educação profissional e tecnológica, contribuindo para o desenvolvimento industrial do país.</p>
-                
+                <p>Ser referência nacional em bibliotecas digitais especializadas em educação profissional e
+                    tecnológica, contribuindo para o desenvolvimento industrial do país.</p>
+
                 <h3>Nossos Valores</h3>
-                <p>Excelência na prestação de serviços, inovação tecnológica, sustentabilidade, acessibilidade universal e compromisso com a educação de qualidade.</p>
-                
+                <p>Excelência na prestação de serviços, inovação tecnológica, sustentabilidade, acessibilidade universal
+                    e compromisso com a educação de qualidade.</p>
+
                 <h3>Sobre a Plataforma</h3>
-                <p>Nossa biblioteca virtual oferece acesso 24 horas por dia a milhares de recursos digitais, incluindo e-books, bases de dados científicas, periódicos especializados e ferramentas de apoio acadêmico. A plataforma foi desenvolvida especificamente para atender às necessidades da comunidade SENAI.</p>
+                <p>Nossa biblioteca virtual oferece acesso 24 horas por dia a milhares de recursos digitais, incluindo
+                    e-books, bases de dados científicas, periódicos especializados e ferramentas de apoio acadêmico. A
+                    plataforma foi desenvolvida especificamente para atender às necessidades da comunidade SENAI.</p>
             </div>
         </div>
 
@@ -1549,59 +1720,35 @@
                     <i class="fas fa-user-tie"></i>
                 </div>
                 <div class="team-name">Agnaldo Scaion</div>
-                <div class="team-role">Coordenador de Projetos</div>
-                <div class="team-bio">Responsável pelo desenvolvimento e implementação de soluções inovadoras para a biblioteca digital.</div>
+                <div class="team-role">Designer UI/UX</div>
+                <div class="team-bio">Sou um desenvolvedor apaixonado por tecnologia com 17 anos, atualmente estudando
+                    no SESI/SENAI. Minha jornada começou cedo, movida pela curiosidade sobre como as coisas funcionam no
+                    mundo digital. Ao longo dos anos, desenvolvi expertise em múltiplas linguagens de programação e
+                    frameworks, sempre focando em criar soluções eficientes e user-friendly. Acredito que a tecnologia
+                    deve simplificar a vida das pessoas.</div>
             </div>
 
             <div class="team-member">
                 <div class="team-avatar">
                     <i class="fas fa-user-graduate"></i>
                 </div>
-                <div class="team-name">Dr. Maria Silva</div>
-                <div class="team-role">Bibliotecária Chefe</div>
-                <div class="team-bio">Especialista em ciência da informação com 15 anos de experiência em bibliotecas digitais.</div>
-            </div>
-
-            <div class="team-member">
-                <div class="team-avatar">
-                    <i class="fas fa-laptop-code"></i>
+                <div class="team-name">Ítalo Nascimento</div>
+                <div class="team-role">Desenvolvedor Backend</div>
+                <div class="team-bio">Tenho interesse em áreas da tecnologia, administração e comunicação. Tenho
+                    experiência com programação, com foco em Back-End e sigo estudando novas ferramentas pra me destacar
+                    cada vez mais na área de desenvolvimento. Gosto bastante de gestão das tecnologias e de jornalismo
+                    com mais foco na área esportiva. Sou uma pessoa proativa com boa relação social, especialmente em
+                    grupos. Valorizo o trabalho em equipe, a troca de ideias e a construção de soluções em conjunto
                 </div>
-                <div class="team-name">João Santos</div>
-                <div class="team-role">Desenvolvedor Senior</div>
-                <div class="team-bio">Responsável pelo desenvolvimento e manutenção da plataforma digital da biblioteca.</div>
-            </div>
-
-            <div class="team-member">
-                <div class="team-avatar">
-                    <i class="fas fa-headset"></i>
-                </div>
-                <div class="team-name">Ana Costa</div>
-                <div class="team-role">Suporte Técnico</div>
-                <div class="team-bio">Especialista em atendimento ao usuário e treinamento em recursos digitais.</div>
-            </div>
-
-            <div class="team-member">
-                <div class="team-avatar">
-                    <i class="fas fa-database"></i>
-                </div>
-                <div class="team-name">Carlos Lima</div>
-                <div class="team-role">Analista de Sistemas</div>
-                <div class="team-bio">Responsável pela gestão de bases de dados e integração de sistemas.</div>
-            </div>
-
-            <div class="team-member">
-                <div class="team-avatar">
-                    <i class="fas fa-paint-brush"></i>
-                </div>
-                <div class="team-name">Fernanda Rocha</div>
-                <div class="team-role">Designer UX/UI</div>
-                <div class="team-bio">Criadora da experiência visual e interfaces intuitivas da plataforma.</div>
             </div>
         </div>
 
-        <div style="background-color: var(--card-bg); padding: 3rem; border-radius: 15px; margin: 3rem 0; border: 1px solid rgba(255, 215, 0, 0.2);">
-            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 2rem;">Estatísticas da Biblioteca</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+        <div
+            style="background-color: var(--card-bg); padding: 3rem; border-radius: 15px; margin: 3rem 0; border: 1px solid rgba(255, 215, 0, 0.2);">
+            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 2rem;">Estatísticas da Biblioteca
+            </h3>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
                 <div>
                     <div style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold;">50.000+</div>
                     <div style="color: #ccc;">E-books disponíveis</div>
@@ -1797,6 +1944,132 @@
                 copies: 6,
                 available: 1,
                 reservedBy: ['Ana Costa', 'Carlos Lima', 'Fernanda Rocha', 'Lucas Pereira', 'Juliana Martins']
+            },
+            {
+                id: 5,
+                title: "Algoritmos: Teoria e Prática",
+                author: "Thomas H. Cormen",
+                year: 2012,
+                copies: 4,
+                available: 2,
+                reservedBy: ['Ricardo Santos', 'Sofia Almeida']
+            },
+            {
+                id: 6,
+                title: "Estruturas de Dados e Algoritmos com JavaScript",
+                author: "Loiane Groner",
+                year: 2019,
+                copies: 3,
+                available: 3,
+                reservedBy: []
+            },
+            {
+                id: 7,
+                title: "Design Patterns: Elements of Reusable Object-Oriented Software",
+                author: "Gang of Four",
+                year: 1994,
+                copies: 5,
+                available: 0,
+                reservedBy: ['Marcos Silva', 'Patricia Costa', 'Eduardo Lima', 'Carla Souza', 'Roberto Oliveira']
+            },
+            {
+                id: 8,
+                title: "Banco de Dados: Conceitos Fundamentais",
+                author: "Silberschatz, Galvin & Gagne",
+                year: 2020,
+                copies: 6,
+                available: 4,
+                reservedBy: ['Amanda Rocha', 'Felipe Santos']
+            },
+            {
+                id: 9,
+                title: "Redes de Computadores",
+                author: "Andrew S. Tanenbaum",
+                year: 2021,
+                copies: 4,
+                available: 1,
+                reservedBy: ['Gabriel Costa', 'Larissa Silva', 'Bruno Alves']
+            },
+            {
+                id: 10,
+                title: "Inteligência Artificial: Uma Abordagem Moderna",
+                author: "Stuart Russell & Peter Norvig",
+                year: 2021,
+                copies: 3,
+                available: 0,
+                reservedBy: ['Vanessa Lima', 'Diego Santos', 'Isabela Costa']
+            },
+            {
+                id: 11,
+                title: "React: O Guia do Iniciante",
+                author: "Robin Wieruch",
+                year: 2022,
+                copies: 4,
+                available: 3,
+                reservedBy: ['Lucas Ferreira']
+            },
+            {
+                id: 12,
+                title: "Node.js: Aplicações Web Real-time",
+                author: "Caio Ribeiro Pereira",
+                year: 2021,
+                copies: 3,
+                available: 2,
+                reservedBy: ['Beatriz Silva']
+            },
+            {
+                id: 13,
+                title: "Machine Learning com Python",
+                author: "Sebastian Raschka",
+                year: 2020,
+                copies: 5,
+                available: 1,
+                reservedBy: ['Thiago Costa', 'Marina Santos', 'André Lima', 'Julia Rocha']
+            },
+            {
+                id: 14,
+                title: "Cybersecurity Essentials",
+                author: "Charles J. Brooks",
+                year: 2021,
+                copies: 4,
+                available: 4,
+                reservedBy: []
+            },
+            {
+                id: 15,
+                title: "DevOps: A Software Architect's Perspective",
+                author: "Len Bass & Liming Zhu",
+                year: 2022,
+                copies: 3,
+                available: 0,
+                reservedBy: ['Paulo Silva', 'Camila Santos', 'Rafael Costa']
+            },
+            {
+                id: 16,
+                title: "UX/UI Design: Princípios e Práticas",
+                author: "Steve Krug",
+                year: 2020,
+                copies: 4,
+                available: 2,
+                reservedBy: ['Ana Paula', 'Fernando Lima']
+            },
+            {
+                id: 17,
+                title: "Gestão de Projetos em TI",
+                author: "Project Management Institute",
+                year: 2021,
+                copies: 5,
+                available: 3,
+                reservedBy: ['Rodrigo Santos', 'Priscila Costa']
+            },
+            {
+                id: 18,
+                title: "Cloud Computing: Conceitos e Arquiteturas",
+                author: "Dan C. Marinescu",
+                year: 2022,
+                copies: 3,
+                available: 1,
+                reservedBy: ['Gustavo Silva', 'Natália Santos']
             }
         ];
 
@@ -1810,7 +2083,7 @@
         const bookForm = document.getElementById('book-form');
         const booksSection = document.getElementById('books-section');
         const booksGrid = document.getElementById('books-grid');
-        
+
         // Login form elements
         const userTypeSelection = document.getElementById('user-type-selection');
         const loginForm = document.getElementById('login-form');
@@ -1820,7 +2093,7 @@
         const backToSelectionBtn = document.getElementById('back-to-selection');
         const usernameInput = document.getElementById('username');
         const passwordInput = document.getElementById('password');
-        
+
         // Elements to hide/show based on user type
         const header = document.getElementById('header');
         const hero = document.querySelector('.hero');
@@ -1829,15 +2102,23 @@
         const resources = document.getElementById('resources');
         const footer = document.querySelector('footer');
         const assistantContainer = document.querySelector('.assistant-container');
-        
+
         // New page elements
         const servicesPage = document.getElementById('services-page');
         const resourcesPage = document.getElementById('resources-page');
         const aboutPage = document.getElementById('about-page');
 
+        // Tab elements
+        const allBooksTab = document.getElementById('all-books-tab');
+        const reservedBooksTab = document.getElementById('reserved-books-tab');
+        const allBooksContent = document.getElementById('all-books-content');
+        const reservedBooksContent = document.getElementById('reserved-books-content');
+        const reservedBooksList = document.getElementById('reserved-books-list');
+        const reservationStats = document.getElementById('reservation-stats');
+
         // Login functionality
         userTypeButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
+            button.addEventListener('click', function (e) {
                 e.preventDefault();
                 const userType = this.getAttribute('data-user-type');
                 showLoginForm(userType);
@@ -1847,12 +2128,12 @@
         // Show login form after user type selection
         function showLoginForm(userType) {
             selectedUserType = userType;
-            
+
             // Hide user type selection and show login form
             userTypeSelection.style.display = 'none';
             loginForm.classList.add('active');
             loginSubtitle.textContent = 'Digite suas credenciais para acessar o sistema';
-            
+
             // Update selected user type display
             if (userType === 'librarian') {
                 selectedUserTypeDiv.innerHTML = `
@@ -1865,7 +2146,7 @@
                     Acesso como Estudante
                 `;
             }
-            
+
             // Clear form fields
             usernameInput.value = '';
             passwordInput.value = '';
@@ -1873,7 +2154,7 @@
         }
 
         // Back to user type selection
-        backToSelectionBtn.addEventListener('click', function() {
+        backToSelectionBtn.addEventListener('click', function () {
             loginForm.classList.remove('active');
             userTypeSelection.style.display = 'flex';
             loginSubtitle.textContent = 'Escolha seu tipo de acesso para continuar';
@@ -1881,12 +2162,12 @@
         });
 
         // Handle login form submission
-        credentialForm.addEventListener('submit', function(e) {
+        credentialForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             const username = usernameInput.value.trim();
             const password = passwordInput.value.trim();
-            
+
             if (username && password) {
                 // Simple validation - just check if fields are filled
                 if (username.length >= 3 && password.length >= 3) {
@@ -1906,12 +2187,12 @@
         function login(userType) {
             currentUserType = userType;
             loginOverlay.classList.add('hidden');
-            
+
             // Show common elements
             header.classList.remove('hidden');
             logoutBtn.classList.remove('hidden');
             userInfo.classList.remove('hidden');
-            
+
             // Show books section by default
             showPage('books');
 
@@ -1930,17 +2211,17 @@
                         <i class="fas fa-plus"></i> Adicionar Livro
                     </button>
                 `;
-                
+
                 // Add event listener for admin panel toggle
                 setTimeout(() => {
                     const toggleBtn = document.getElementById('toggle-admin-panel');
                     if (toggleBtn) {
-                        toggleBtn.addEventListener('click', function() {
+                        toggleBtn.addEventListener('click', function () {
                             adminPanel.classList.toggle('active');
                         });
                     }
                 }, 100);
-                
+
             } else {
                 userTypeDisplay.innerHTML = `
                     <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
@@ -1955,7 +2236,10 @@
             }
 
             renderBooks();
-            
+
+            // Initialize tabs
+            switchTab('all-books');
+
             // Show success message
             setTimeout(() => {
                 alert(`Bem-vindo(a), ${currentUser.name}! Login realizado com sucesso.`);
@@ -1974,9 +2258,9 @@
             catalog.classList.add('hidden');
             resources.classList.add('hidden');
             footer.classList.add('hidden');
-            
+
             // Show selected page
-            switch(pageName) {
+            switch (pageName) {
                 case 'books':
                 case 'catalog':
                     booksSection.classList.remove('hidden');
@@ -1993,25 +2277,132 @@
             }
         }
 
+        // Tab functionality
+        function switchTab(tabName) {
+            // Remove active class from all tabs and contents
+            allBooksTab.classList.remove('active');
+            reservedBooksTab.classList.remove('active');
+            allBooksContent.classList.remove('active');
+            reservedBooksContent.classList.remove('active');
+
+            // Add active class to selected tab and content
+            if (tabName === 'all-books') {
+                allBooksTab.classList.add('active');
+                allBooksContent.classList.add('active');
+            } else if (tabName === 'reserved-books') {
+                reservedBooksTab.classList.add('active');
+                reservedBooksContent.classList.add('active');
+                renderReservedBooks();
+            }
+        }
+
+        // Tab event listeners
+        allBooksTab.addEventListener('click', () => switchTab('all-books'));
+        reservedBooksTab.addEventListener('click', () => switchTab('reserved-books'));
+
+        // Render reserved books
+        function renderReservedBooks() {
+            if (!currentUser) return;
+
+            const userReservedBooks = books.filter(book =>
+                book.reservedBy.includes(currentUser.name)
+            );
+
+            // Update stats
+            const totalReserved = userReservedBooks.length;
+            const totalAvailable = books.filter(book => book.available > 0).length;
+            const totalBooks = books.length;
+
+            reservationStats.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalReserved}</div>
+                    <div class="stat-label">Livros Reservados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalAvailable}</div>
+                    <div class="stat-label">Livros Disponíveis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalBooks}</div>
+                    <div class="stat-label">Total no Acervo</div>
+                </div>
+            `;
+
+            if (userReservedBooks.length === 0) {
+                reservedBooksList.innerHTML = `
+                    <div class="no-reservations">
+                        <i class="fas fa-book-open" style="font-size: 3rem; color: #666; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #666; margin-bottom: 0.5rem;">Nenhum livro reservado</h3>
+                        <p>Você ainda não possui livros reservados. Vá para "Todos os Livros" para fazer suas reservas.</p>
+                    </div>
+                `;
+            } else {
+                reservedBooksList.innerHTML = userReservedBooks.map(book => {
+                    const reservationDate = new Date();
+                    const returnDate = new Date(reservationDate);
+                    returnDate.setDate(returnDate.getDate() + 14); // 14 dias para devolução
+
+                    return `
+                        <div class="reserved-book-card">
+                            <div class="book-title">${book.title}</div>
+                            <div class="book-author">Autor: ${book.author}</div>
+                            <div class="book-year">Ano: ${book.year}</div>
+                            <div class="reservation-info">
+                                <div class="reservation-date">
+                                    <i class="fas fa-calendar-alt"></i> 
+                                    Data de reserva: ${reservationDate.toLocaleDateString('pt-BR')}
+                                </div>
+                                <div style="color: #ccc; font-size: 0.9rem; margin-top: 0.5rem;">
+                                    <i class="fas fa-clock"></i> 
+                                    Prazo de devolução: ${returnDate.toLocaleDateString('pt-BR')}
+                                </div>
+                                ${currentUserType === 'librarian' ? '' : `
+                                    <button class="return-btn" onclick="returnBook(${book.id})">
+                                        <i class="fas fa-undo"></i> Devolver Livro
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Return book function
+        function returnBook(bookId) {
+            if (!currentUser) return;
+
+            const book = books.find(b => b.id === bookId);
+            if (book && book.reservedBy.includes(currentUser.name)) {
+                if (confirm(`Confirmar devolução do livro "${book.title}"?`)) {
+                    book.available++;
+                    book.reservedBy = book.reservedBy.filter(name => name !== currentUser.name);
+                    alert(`Livro "${book.title}" devolvido com sucesso!`);
+                    renderReservedBooks();
+                    renderBooks(); // Update the main books list
+                }
+            }
+        }
+
         // Logout functionality
-        logoutBtn.addEventListener('click', function() {
+        logoutBtn.addEventListener('click', function () {
             // Reset all variables
             currentUserType = null;
             selectedUserType = null;
             currentUser = null;
-            
+
             // Show login overlay
             loginOverlay.classList.remove('hidden');
-            
+
             // Reset login form to initial state
             loginForm.classList.remove('active');
             userTypeSelection.style.display = 'flex';
             loginSubtitle.textContent = 'Escolha seu tipo de acesso para continuar';
-            
+
             // Clear form fields
             usernameInput.value = '';
             passwordInput.value = '';
-            
+
             // Hide all main content elements
             header.classList.add('hidden');
             logoutBtn.classList.add('hidden');
@@ -2031,11 +2422,11 @@
         // Book management
         function renderBooks() {
             booksGrid.innerHTML = '';
-            
+
             books.forEach(book => {
                 const bookCard = document.createElement('div');
                 bookCard.className = 'book-card';
-                
+
                 bookCard.innerHTML = `
                     <div class="book-title">${book.title}</div>
                     <div class="book-author">Autor: ${book.author}</div>
@@ -2066,7 +2457,7 @@
                         </div>
                     ` : ''}
                 `;
-                
+
                 booksGrid.appendChild(bookCard);
             });
         }
@@ -2092,14 +2483,14 @@
         }
 
         // Add new book (librarian only)
-        bookForm.addEventListener('submit', function(e) {
+        bookForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             const title = document.getElementById('book-title').value.trim();
             const author = document.getElementById('book-author').value.trim();
             const year = parseInt(document.getElementById('book-year').value);
             const copies = parseInt(document.getElementById('book-copies').value);
-            
+
             if (title && author && year && copies) {
                 const newBook = {
                     id: Date.now(),
@@ -2110,7 +2501,7 @@
                     available: copies,
                     reservedBy: []
                 };
-                
+
                 books.push(newBook);
                 renderBooks();
                 bookForm.reset();
@@ -2120,7 +2511,7 @@
         });
 
         // Header scroll effect
-        window.addEventListener('scroll', function() {
+        window.addEventListener('scroll', function () {
             const headerEl = document.getElementById('header');
             if (window.scrollY > 50) {
                 headerEl.classList.add('scrolled');
@@ -2133,17 +2524,17 @@
         const hamburger = document.getElementById('hamburger');
         const navMenu = document.getElementById('nav-menu');
 
-        hamburger.addEventListener('click', function() {
+        hamburger.addEventListener('click', function () {
             navMenu.classList.toggle('active');
         });
 
         // Navigation functionality
         const navLinks = document.querySelectorAll('nav ul li a');
         navLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
+            link.addEventListener('click', function (e) {
                 e.preventDefault();
                 navMenu.classList.remove('active');
-                
+
                 const href = this.getAttribute('href');
                 if (href === '#services') {
                     showPage('services');
@@ -2179,16 +2570,16 @@
 
         if (assistantToggle) {
             // Toggle chat
-            assistantToggle.addEventListener('click', function() {
+            assistantToggle.addEventListener('click', function () {
                 chatContainer.classList.toggle('active');
             });
 
-            closeChat.addEventListener('click', function() {
+            closeChat.addEventListener('click', function () {
                 chatContainer.classList.remove('active');
             });
 
             if (startChatBtn) {
-                startChatBtn.addEventListener('click', function() {
+                startChatBtn.addEventListener('click', function () {
                     chatContainer.classList.add('active');
                 });
             }
@@ -2205,7 +2596,7 @@
                 // Bot response
                 setTimeout(() => {
                     let response = botResponses.default;
-                    
+
                     if (message.toLowerCase().includes('renovar') || message.toLowerCase().includes('renovação')) {
                         response = botResponses.renovar;
                     } else if (message.toLowerCase().includes('buscar') || message.toLowerCase().includes('encontrar') || message.toLowerCase().includes('procurar')) {
@@ -2217,7 +2608,7 @@
                     } else if (message.toLowerCase().includes('oi') || message.toLowerCase().includes('olá') || message.toLowerCase().includes('ola')) {
                         response = botResponses.saudacao;
                     }
-                    
+
                     addMessage(response, 'bot');
                 }, 1000);
             }
@@ -2239,7 +2630,7 @@
 
             // Send message on Enter key
             if (userInput) {
-                userInput.addEventListener('keypress', function(e) {
+                userInput.addEventListener('keypress', function (e) {
                     if (e.key === 'Enter') {
                         sendMessage();
                     }
@@ -2248,7 +2639,7 @@
 
             // Quick actions
             quickActions.forEach(action => {
-                action.addEventListener('click', function() {
+                action.addEventListener('click', function () {
                     if (userInput) {
                         userInput.value = this.getAttribute('data-msg');
                         sendMessage();
@@ -2258,11 +2649,12 @@
         }
 
         // Close admin panel when clicking outside
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             if (!adminPanel.contains(e.target) && !e.target.closest('#toggle-admin-panel')) {
                 adminPanel.classList.remove('active');
             }
         });
     </script>
 </body>
+
 </html>
